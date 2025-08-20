@@ -1,0 +1,31 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Express backend for the fullstack site",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "concurrently \"tsc --watch\" \"nodemon dist/index.js\"",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/jsonwebtoken": "9.0.9",
+    "bcryptjs": "3.0.2",
+    "dotenv": "16.5.0",
+    "express": "^4.17.1",
+    "jsonwebtoken": "9.0.2",
+    "mysql2": "3.14.0",
+    "reflect-metadata": "0.2.2",
+    "typeorm": "0.3.22"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.13",
+    "@types/node": "^16.11.7",
+    "concurrently": "9.1.2",
+    "nodemon": "^2.0.15",
+    "typescript": "^5.0.0"
+  }
+}
