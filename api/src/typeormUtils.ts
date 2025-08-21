@@ -8,7 +8,7 @@ export const AppDataSource = new DataSource({
     username: process.env.DB_USERNAME || "root",
     password: process.env.DB_PASSWORD || "root",
     database: process.env.DB_NAME || "TmpDb",
-    entities: [User],
+    entities: ["dist/entity/*.js"],
     synchronize: process.env.NODE_ENV === 'development',
     logging: process.env.NODE_ENV === 'development',
 })
