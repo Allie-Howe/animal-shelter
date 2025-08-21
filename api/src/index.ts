@@ -10,12 +10,12 @@ import * as jwt from 'jsonwebtoken';
 
 // Create a new DataSource instance using environment variables
 const AppDataSource = new DataSource({
-    type: "mysql",
+    type: "postgres",
     host: process.env.DB_HOST || "localhost",
-    port: parseInt(process.env.DB_PORT || "3306"),
+    port: parseInt(process.env.DB_PORT || "5432"),
     username: process.env.DB_USERNAME || "root",
-    password: process.env.DB_PASSWORD || "", // Be cautious with default passwords in production
-    database: process.env.DB_NAME || "test",
+    password: process.env.DB_PASSWORD || "root", // Be cautious with default passwords in production
+    database: process.env.DB_NAME || "TmpDb",
     entities: [User],
     synchronize: process.env.NODE_ENV === 'development', // Synchronize only in development
     logging: process.env.NODE_ENV === 'development', // Log only in development
