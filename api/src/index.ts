@@ -1,11 +1,10 @@
 import * as dotenv from 'dotenv';
+dotenv.config();
 import 'reflect-metadata';
 import express, { Request, Response } from 'express';
 import { AppDataSource } from './typeormUtils';
 import { createUserRoutes } from './routes/user';
 import { createAuthRoutes } from './routes/auth';
-
-dotenv.config();
 
 export const app = express();
 
