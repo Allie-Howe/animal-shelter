@@ -5,6 +5,7 @@ import express, { Request, Response } from 'express';
 import { AppDataSource } from './typeormUtils';
 import { createUserRoutes } from './routes/user';
 import { createAuthRoutes } from './routes/auth';
+import { createAnimalRoutes } from './routes/animal';
 
 export const app = express();
 
@@ -26,6 +27,7 @@ app.get('/api/hello', (req: Request, res: Response) => {
 
 createUserRoutes(app);
 createAuthRoutes(app);
+createAnimalRoutes(app);
 
 const port = process.env.PORT || 3001;
 app.listen(port, () => {

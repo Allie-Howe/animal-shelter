@@ -1,5 +1,6 @@
 import { DataSource } from 'typeorm';
 import { User } from './entity/User';
+import { Animal } from './entity/Animal';
 
 export const AppDataSource = new DataSource({
     type: "postgres",
@@ -14,3 +15,4 @@ export const AppDataSource = new DataSource({
 })
 
 export const userRepo = AppDataSource.getRepository(User);
+export const animalRepo = AppDataSource.getRepository(Animal);
