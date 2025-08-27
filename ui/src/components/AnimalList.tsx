@@ -3,6 +3,7 @@ import { useAuthFetch } from '../useAuthenticatedFetch';
 import { DataGrid } from '@mui/x-data-grid/DataGrid';
 import { GridColDef } from '@mui/x-data-grid';
 import { AnimalsToolbar } from './AnimalsToolbar';
+import { Animal } from '@animal-shelter/types';
 
 const animalColumns: GridColDef<Animal>[] = [
   { field: 'imageUrl', headerName: 'Image URL', flex: 5 },
@@ -16,21 +17,6 @@ const animalColumns: GridColDef<Animal>[] = [
   { field: 'weight', headerName: 'Weight', flex: 5 },
   { field: 'status', headerName: 'Status', flex: 5 },
 ];
-
-// TODO: Add shared types for API responses
-interface Animal {
-    id: number;
-    name: string;
-    age?: number;
-    species?: string;
-    breed?: string;
-    color: string;
-    size: string;
-    weight: number;
-    description: string;
-    status: string;
-    imageUrl: string;
-}
 
 export const AnimalList = () => {
   const [animals, setAnimals] = useState<Animal[]>([]);
