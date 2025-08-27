@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuthFetch } from '../useAuthenticatedFetch';
 import { DataGrid } from '@mui/x-data-grid/DataGrid';
 import { GridColDef } from '@mui/x-data-grid';
+import { AnimalsToolbar } from './AnimalsToolbar';
 
 const animalColumns: GridColDef<Animal>[] = [
   { field: 'imageUrl', headerName: 'Image URL', flex: 5 },
@@ -35,10 +36,9 @@ export const AnimalList = () => {
   const [animals, setAnimals] = useState<Animal[]>([]);
   const { unAuthFetch } = useAuthFetch();
 
-
   useEffect(() => {
     unAuthFetch('animals').then(({data}) => setAnimals(data.animals)).catch(console.error);
   }, []);
 
-  return <DataGrid columns={animalColumns} rows={animals} />;
+  return <DataGrid showToolbar checkboxSelection slots={{ toolbar: AnimalsToolbar }} columns={animalColumns} rows={animals} />;
 };

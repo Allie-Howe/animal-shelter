@@ -25,5 +25,5 @@ export const AnimalsToolbar = () => {
   return <div>
     <button onClick={addAnimal}>Add Animal</button>
     <button>Remove Animal</button>
-  </div>
+  </div>;
 };
