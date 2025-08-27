@@ -10,7 +10,7 @@ function HomePage() {
   const { unAuthFetch } = useAuthFetch();
 
   useEffect(() => {
-    unAuthFetch('hello').then(data => setMessage(data?.message));
+    unAuthFetch('hello').then(({data}) => setMessage(data?.message));
   }, []);
 
   useEffect(() => {

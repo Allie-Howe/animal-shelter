@@ -14,11 +14,11 @@ function RegisterPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError(null); // Clear previous errors
-    setSuccess(null); // Clear previous success message
+    setError(null);
+    setSuccess(null);
 
     try {
-      const data = await unAuthFetch('/auth/register', {
+      const {data, res} = await unAuthFetch('/auth/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -26,7 +26,7 @@ function RegisterPage() {
         body: JSON.stringify({ firstName, lastName, email, password }),
       });
 
-      if (!data || !data.ok) {
+      if (!data || !res.ok) {
         throw new Error(data?.message || 'Registration failed');
       }
 
@@ -34,7 +34,6 @@ function RegisterPage() {
       setTimeout(() => navigate('/login'), 2000);
 
     } catch (err: any) {
-      console.error('Registration error:', err);
       setError(err.message || 'An error occurred during registration.');
     }
   };

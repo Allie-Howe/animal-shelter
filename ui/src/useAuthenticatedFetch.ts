@@ -21,11 +21,13 @@ export const useAuthFetch = () => {
     const res = await fetch(`${ABSOLUTE_API_URL}/api/${url}`, options);
     const data: Record<string, any> = await res.json();
 
-    if (res.ok) return data;
+    if (!res.ok) {
+      console.error(res);
+      // TODO: This is dumb, change to a proper thing when possible
+      alert(data);
+    }
 
-    console.error(res);
-    // TODO: This is dumb, change to a proper thing when possible
-    alert(data);
+    return { data, res };
   }, []);
 
   const authFetch = useCallback(async (url: RequestInfo | URL, inOptions?: RequestInit) => {

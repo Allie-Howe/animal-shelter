@@ -13,10 +13,11 @@ function LoginPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError(null); // Clear previous errors
+    setError(null);
 
+    // TODO: Share logic with RegisterPage, and clean up
     try {
-      const data = await unAuthFetch('/login', {
+      const {data, res} = await unAuthFetch('auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -24,15 +25,13 @@ function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
 
-      if (!data || !data.ok) {
+      if (!data || !res.ok) {
         throw new Error(data?.message || 'Login failed');
       }
 
-      login(data.token); // Update auth state with token
-      navigate('/'); // Redirect to home page on successful login
-
+      login(data.token);
+      navigate('/');
     } catch (err: any) {
-      console.error('Login error:', err);
       setError(err.message || 'An error occurred during login.');
     }
   };
