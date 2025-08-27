@@ -1,5 +1,5 @@
 {
-  "name": "fullstack-site",
+  "name": "animal-shelter",
   "version": "1.0.0",
   "private": true,
   "description": "Fullstack monorepo with React (Vite) and Express",
