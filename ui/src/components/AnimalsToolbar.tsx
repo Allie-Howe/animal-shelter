@@ -1,5 +1,7 @@
 import { useCallback } from 'react';
 import { useAuthFetch } from '../useAuthenticatedFetch';
+import Icon from '@mdi/react';
+import { mdiPlus } from '@mdi/js';
 
 export const AnimalsToolbar = () => {
   const { unAuthFetch } = useAuthFetch();
@@ -22,8 +24,8 @@ export const AnimalsToolbar = () => {
     });
   }, []);
 
-  return <div>
-    <button onClick={addAnimal}>Add Animal</button>
+  return <div className='px-2 flex gap-4 justify-end'>
+    <button onClick={addAnimal} className='cursor-pointer'><Icon size={1} path={mdiPlus}/></button>
     <button>Remove Animal</button>
   </div>;
 };

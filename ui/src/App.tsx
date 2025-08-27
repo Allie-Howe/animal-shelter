@@ -9,17 +9,19 @@ import './App.css'; // Keep general styles
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <NavigationBar />
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            {/* Add other routes here */}
-          </Routes>
-        </main>
-      </Router>
+      <div className="text-white">
+        <Router>
+          <NavigationBar />
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              {/* Add other routes here */}
+            </Routes>
+          </main>
+        </Router>
+      </div>
     </AuthProvider>
   );
 }
