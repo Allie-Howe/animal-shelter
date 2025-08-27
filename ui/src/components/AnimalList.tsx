@@ -40,5 +40,17 @@ export const AnimalList = () => {
     unAuthFetch('animals').then(({data}) => setAnimals(data.animals)).catch(console.error);
   }, []);
 
-  return <DataGrid showToolbar checkboxSelection slots={{ toolbar: AnimalsToolbar }} columns={animalColumns} rows={animals} />;
+  const [selectedRows, setSelectedRows] = useState<any[]>([]);
+
+  return <DataGrid
+    showToolbar
+    checkboxSelection
+    slots={{ toolbar: () => <AnimalsToolbar selectedRows={selectedRows} /> }}
+    columns={animalColumns}
+    rows={animals}
+    onRowSelectionModelChange={(newSelection) => {
+      const selectedIds = Array.from(newSelection.ids);
+      setSelectedRows(selectedIds);
+    }}
+  />;
 };

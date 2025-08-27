@@ -1,9 +1,12 @@
 import { useCallback } from 'react';
 import { useAuthFetch } from '../useAuthenticatedFetch';
 import Icon from '@mdi/react';
-import { mdiPlus } from '@mdi/js';
+import { mdiMinus, mdiPlus } from '@mdi/js';
 
-export const AnimalsToolbar = () => {
+interface AnimalsToolbarProps {
+  selectedRows: any[];
+}
+export const AnimalsToolbar = ({selectedRows}: AnimalsToolbarProps) => {
   const { unAuthFetch } = useAuthFetch();
 
   const addAnimal = useCallback(async () => {
@@ -24,8 +27,14 @@ export const AnimalsToolbar = () => {
     });
   }, []);
 
+  const removeAnimal = useCallback(async () => {
+    await unAuthFetch(`animals/${selectedRows[0]}`, {
+      method: 'DELETE',
+    });
+  }, [selectedRows]);
+
   return <div className='px-2 flex gap-4 justify-end'>
+    {!!selectedRows.length && <button onClick={removeAnimal} className='cursor-pointer'><Icon color='red' size={1} path={mdiMinus}/></button>}
     <button onClick={addAnimal} className='cursor-pointer'><Icon size={1} path={mdiPlus}/></button>
-    <button>Remove Animal</button>
   </div>;
 };
